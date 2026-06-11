@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magical Spell Generator</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #faf5ff;
+      text-align: center;
+    }
+
+    #spellArea {
+        
+      background-color: #fef9e3;
+      border: 3px dashed #b87333;
+      border-radius: 28px;
+      padding: 1rem;
+      margin: 1.5rem 0;
+      transition: background-color 0.3s;
+    }
+
+    #spellDisplay {
+      min-height: 80px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #2c0b3a;
+      margin: 15px 0;
+      padding: 10px;
+    }
+
+    
+    button {
+      background: #7c3aed;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      padding: 8px 20px;
+      margin: 5px;
+      border-radius: 60px;
+      cursor: pointer;
+    }
+
+    #resetButton {
+      background: #b91c1c;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    li {
+      background: #f3e8ff;
+      padding: 6px 16px;
+      border-radius: 40px;
+    }
+  </style>
+
+</style>
+
+</head>
+<body>
+
+  <!-- Here I am setting up the spellbook -->
+  <h1>Welcome to the Magical Spell Generator!</h1>
+
+  <div id="spellArea"> 
+
+    <div id="spellDisplay">                
+
+    </div>
+
+    <button id="generateButton">Generate Spell</button>
+
+    <ul id="ingredientsList">
+      <li>Dragon Scale</li>
+      <li>Phoenix Feather</li>
+      <li>Unicorn Horn</li>
+    </ul>
+ </div>
+
+  <button id="resetButton">Reset</button>
+
+
+  <script>
+
+  // Here I am grabbing the button and the spell by using  dom methods.
+
+    const generateButton = document.getElementById('generateButton');
+
+    const spellAreaDiv = document.getElementById('spellAre');
+
+    const spellDisplay = document.getElementById('spellDisplay');
+
+    const resetBtn = document.getElementById('resetButton');
+
+    const ingredientsList = document.getElementById('ingredientsList');
+
+   // Here I will be defining the ingrediants list with an array.
+
+    // const ingredientsList = ["Dragon Scale", "Phoenix Feather", "Unicorn Horn"];
+
+   // Function that makes the button work
+
+    function getIngredientsArray() {
+      const items = ingrediantsList.getElementById('li')
+      return Array.from(items).map(li => li.textContent.trim());
+
+//     // Here we are creating a random index
+//       const randomIndex = Math.floor(Math.random() * ingredientsList.length -1);
+
+//       const selectedIngredient = ingrediantsList[randomIndex];
+
+//       spellArea.textContent = selectedIngredient;;
+  
+// }
+
+// Random color generator
+    function getRandomColor() {
+      const r = Math.floor(Math.random() * 200 + 55);
+      const g = Math.floor(Math.random() * 200 + 55);
+      const b = Math.floor(Math.random() * 200 + 55);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    let countdownInterval = null;
+
+    // canceling any ongoing countdown
+
+    function cancelCountdown() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+    }
+
+    function resetSpell() {
+
+      cancelCountdown();
+
+      spellDisplay.textContent = "";
+
+      spellAreaDiv.style.backgroundColor = ""; 
+    }
+
+    function generateSpell() {
+      cancelCountdown();  // stop any previous countdown
+
+      const ingredients = getIngredientsArray();
+      if (ingredients.length === 0) {
+
+        spellDisplay.textContent = " none ";
+        return;
+      }
+    }
+
+
+// Randomly select an ingredient
+      const randomIndex = Math.floor(Math.random() * ingredients.length);
+      const chosen = ingredients[randomIndex];
+
+      let count = 3;
+      spellDisplay.textContent = `Countdown: ${count}`;
+
+      countdownInterval = setInterval(() => {
+        count--;
+        if (count > 0) {
+          spellDisplay.textContent = ` ${count} ...`;
+        } 
+        
+        else {
+          clearInterval(countdownInterval);
+
+          countdownInterval = null;
+
+          // Display the spell
+          spellDisplay.textContent = `${chosen} SPELL! `;
+
+
+          // Change background to random color
+          spellAreaDiv.style.backgroundColor = getRandomColor();
+        }
+      },1000)
+    }
+
+
+  // this is what make the button click
+
+    generateButton.addEventListener('click',generateSpell);
+    resetBtn.addEventListener('click', resetSpell);
+
+
+  </script>
+
+</body>
+</html>
