@@ -1,0 +1,6 @@
+/* style.css */
+.active-status {
+  background-color: lightblue;
+  border: 2px solid blue;
+  padding: 10px; /* Optional: adds some space */
+}
