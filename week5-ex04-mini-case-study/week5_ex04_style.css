@@ -1,0 +1,29 @@
+/* Sidebar Setup */
+.sidebar {
+  width: 272px; /* Default expanded */
+  transition: width 0.3s ease;
+  overflow: hidden;
+}
+
+.nav-link {
+  transition: opacity 0.3s ease;
+  opacity: 1;
+}
+
+/* Modal Setup */
+.modal {
+  display: none; /* Hidden by default  */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border: 1px solid #ccc;
+}
+
+/* Button Rotation */
+#toggleBtn {
+  transition: transform 0.3s ease;
+  display: block;
+}
